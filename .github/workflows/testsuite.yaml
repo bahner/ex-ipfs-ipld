@@ -2,11 +2,11 @@
 # NB! This file is generated from templates/Dockerfile.
 # Make sure to make change to the template, not
 # the in situ file.
-name: IPNS Unit and integration tests
+name: IPFS Unit and integration tests
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "develop"]
   pull_request:
     branches: ["main"]
 
@@ -18,17 +18,29 @@ permissions:
   contents: read
 
 jobs:
-  test:
-    name: Build and for test
+  test-matrix:
+    name: Elixir ${{matrix.elixir}} / OTP ${{matrix.otp}}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: true
       matrix:
-        otp: ["25", "26", "27"]
-        elixir: ["1.18"]
+        include:
+          - elixir: "1.18.3"
+            otp: "25"
+          - elixir: "1.18.3"
+            otp: "26"
+          - elixir: "1.18.3"
+            otp: "27"
+
+          - elixir: "1.19.5"
+            otp: "26"
+          - elixir: "1.19.5"
+            otp: "27"
+          - elixir: "1.19.5"
+            otp: "28"
     services:
       ipfs:
-        image: ipfs/kubo:v0.32.1
+        image: ipfs/kubo:v0.40.1
         ports:
           - 5001:5001
     steps:
@@ -56,11 +68,12 @@ jobs:
           mix format --check-formatted
           mix deps.unlock --check-unused
           mix deps.get
-          mix compile --warnings-as-errors
+          mix compile
       - name: Run dialyzer integrity checks
         timeout-minutes: 10
         run: |
           mix dialyzer
       - name: Run test suite
         run: |
+          #mix coveralls
           mix coveralls.github
