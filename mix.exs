@@ -7,7 +7,7 @@ defmodule ExIpfsIpld.MixProject do
   def project do
     [
       app: :ex_ipfs_ipld,
-      version: "1.0.3",
+      version: "1.0.4",
       elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       package: package(),
