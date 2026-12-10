@@ -6,7 +6,7 @@ defmodule ExIpfsIpld.ImportTest do
   alias ExIpfsIpld.Import, as: Import
 
   test "fails on missing data" do
-    catch_error(%Import{} = Import.new())
+    catch_error(%Import{} = Import.new(nil))
   end
 
   test "create new Import" do
