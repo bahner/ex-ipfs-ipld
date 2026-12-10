@@ -20,18 +20,31 @@ permissions:
 jobs:
   test-matrix:
     name: Elixir ${{matrix.elixir}} / OTP ${{matrix.otp}}
-    runs-on: ubuntu-latest
+    # Pin the runner instead of using ubuntu-latest: setup-beam resolves OTP
+    # builds per Ubuntu release from builds.hex.pm, and older OTP versions are
+    # not built for newer Ubuntu releases.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: true
       matrix:
         include:
+          # ExIpfs requires OTP 27 or later, which Elixir 1.18 supports.
           - elixir: "1.18.3"
             otp: "27"
 
+          # Elixir 1.19 supports OTP 26-28
           - elixir: "1.19.5"
             otp: "27"
           - elixir: "1.19.5"
             otp: "28"
+
+          # Elixir 1.20 supports OTP 27-29
+          - elixir: "1.20.3"
+            otp: "27"
+          - elixir: "1.20.3"
+            otp: "28"
+          - elixir: "1.20.3"
+            otp: "29"
     services:
       ipfs:
         image: ipfs/kubo:v0.40.1
