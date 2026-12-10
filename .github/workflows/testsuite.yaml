@@ -1,7 +1,4 @@
 ---
-# NB! This file is generated from templates/Dockerfile.
-# Make sure to make change to the template, not
-# the in situ file.
 name: IPFS Unit and integration tests
 
 on:
@@ -51,14 +48,14 @@ jobs:
         ports:
           - 5001:5001
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - name: Set up Elixir
         uses: erlef/setup-beam@v1
         with:
           elixir-version: ${{matrix.elixir}}
           otp-version: ${{matrix.otp}}
       - name: Restore dependencies cache
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         id: dependency-cache
         with:
           path: deps
